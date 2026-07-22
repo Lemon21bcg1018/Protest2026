@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Send Appeal</title>
+    <style>
+        /* Mobile-first, clean UI CSS */
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            background-color: #f4f4f9;
+            color: #333;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            min-height: 100vh;
+            margin: 0;
+            padding: 20px;
+        }
+        .card {
+            background: white;
+            padding: 30px;
+            border-radius: 12px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+            max-width: 450px; 
+            width: 100%;
+            box-sizing: border-box;
+        }
+        h2 { 
+            margin-top: 0; 
+            font-size: 22px; 
+            text-align: center; 
+        }
+        .preview {
+            background: #f9f9f9;
+            padding: 15px;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            font-size: 14px;
+            line-height: 1.5;
+            margin-bottom: 20px;
+            color: #555;
+            max-height: 250px; 
+            overflow-y: auto;  
+            word-wrap: break-word; 
+        }
+        
+        /* Styling for the new Instagram links */
+        .insta-link {
+            color: #0056b3;
+            text-decoration: none;
+            font-weight: 600;
+            display: inline-block;
+            margin-bottom: 5px;
+        }
+        .insta-link:hover {
+            text-decoration: underline;
+            color: #004494;
+        }
+
+        label { 
+            font-weight: 600; 
+            display: block; 
+            margin-bottom: 8px; 
+            font-size: 14px; 
+        }
+        input[type="text"] {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #ccc;
+            border-radius: 6px;
+            margin-bottom: 20px;
+            box-sizing: border-box;
+            font-size: 16px;
+        }
+        button {
+            background-color: #0056b3;
+            color: white;
+            border: none;
+            padding: 15px;
+            width: 100%;
+            border-radius: 6px;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: background 0.3s;
+        }
+        button:hover { 
+            background-color: #004494; 
+        }
+        
+        /* Custom scrollbar */
+        .preview::-webkit-scrollbar {
+            width: 8px;
+        }
+        .preview::-webkit-scrollbar-track {
+            background: #f1f1f1; 
+            border-radius: 8px;
+        }
+        .preview::-webkit-scrollbar-thumb {
+            background: #ccc; 
+            border-radius: 8px;
+        }
+        .preview::-webkit-scrollbar-thumb:hover {
+            background: #aaa; 
+        }
+    </style>
+</head>
+<body>
+
+<div class="card">
+    <h2>Appeal for Democratic Rights</h2>
+    
+    <label for="userName">Your Name (for the signature)</label>
+    <input type="text" id="userName" placeholder="Enter your name" required>
+
+    <label>Message Preview:</label>
+    <div class="preview">
+        Respected Sir/Madam,<br><br>
+        
+        For the past 20 days, we have been holding a peaceful protest. Instead of listening to our concerns, force is being used against us.<br><br>
+        
+        Our fundamental rights under Article 19(1)(a) (Freedom of Speech and Expression) and Article 19(1) (b) (Right to Assemble Peacefully and Without Arms) are being violated. Furthermore, the misuse of Section 163 of BNSS is being used to suppress democratic rights and undermine democracy.<br><br>
+        
+        I have attached relevant video evidence in support of my statements.<br><br>
+        
+        <!-- Updated Hyperlinks for the Web Preview -->
+        <a href="https://www.instagram.com/reel/DbDzltbgFoS/?igsh=MWNjbzB4Znd4a2tnOQ==" target="_blank" class="insta-link">🎥 View Video Evidence 1 (Instagram)</a><br><br>
+        
+        <a href="https://www.instagram.com/reel/DbBn3k5S8xK/?igsh=MXZ5ODdpd25mMzlpMg==" target="_blank" class="insta-link">🎥 View Video Evidence 2 (Instagram)</a><br><br>
+        
+        Sincerely,<br>
+        <span id="signatureName" style="font-weight: bold;">[Your Name]</span>
+    </div>
+
+    <button onclick="sendMail()">Open in Email App</button>
+</div>
+
+<script>
+    // Live update the signature in the preview box as the user types
+    document.getElementById('userName').addEventListener('input', function(e) {
+        const nameText = e.target.value.trim() !== '' ? e.target.value : '[Your Name]';
+        document.getElementById('signatureName').innerText = nameText;
+    });
+
+    function sendMail() {
+        const name = document.getElementById('userName').value || '[Your Name]';
+        
+        // Target emails
+        const recipient = "supremecourt@nic.in,pil.english@sci.nic.in"; 
+        
+        const subject = "Urgent: Violation of Fundamental Rights during Peaceful Protest";
+        
+        // Build the email body (This MUST remain raw text/URLs for mailto: to work)
+        let body = "Respected Sir/Madam,\n\n";
+        body += "For the past 20 days, we have been holding a peaceful protest. Instead of listening to our concerns, force is being used against us.\n\n";
+        body += "Our fundamental rights under Article 19(1)(a) (Freedom of Speech and Expression) and Article 19(1) (b) (Right to Assemble Peacefully and Without Arms) are being violated. Furthermore, the misuse of Section 163 of BNSS is being used to suppress democratic rights and undermine democracy.\n\n";
+        body += "I have attached relevant video evidence in support of my statements.\n\n";
+        body += "Video Evidence 1: https://www.instagram.com/reel/DbDzltbgFoS/?igsh=MWNjbzB4Znd4a2tnOQ==\n\n";
+        body += "Video Evidence 2: https://www.instagram.com/reel/DbBn3k5S8xK/?igsh=MXZ5ODdpd25mMzlpMg==\n\n";
+        body += "Sincerely,\n" + name;
+
+        // Trigger the email app
+        const mailtoLink = `mailto:${recipient}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+        window.location.href = mailtoLink;
+    }
+</script>
+
+</body>
+</html>
